@@ -7,8 +7,8 @@ class ListingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Listing
         fields = '__all__'
-        read_only_fields = ['id', 'created_at', 'updated_at']
-    
+        read_only_fields = ['id', 'owner', 'created_at', 'updated_at']
+
     def validate(self, data):
         """Check that available_from is before available_to."""
 
@@ -21,8 +21,8 @@ class BookingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Booking
         fields = '__all__'
-        read_only_fields = ['id', 'created_at', 'updated_at']
-    
+        read_only_fields = ['id', 'user', 'created_at', 'updated_at']
+
     def validate(self, data):
         """Check that check_in_date is before check_out_date and that
         the dates are within the listing's availability."""
